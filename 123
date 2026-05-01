@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>КадрБунт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      background: #111;
+    }
+
+    h1 {
+      margin: 0;
+      color: #ff3b3b;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card p {
+      padding: 10px;
+    }
+
+    .upload {
+      padding: 20px;
+      text-align: center;
+    }
+
+    input {
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff3b3b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer img {
+      max-width: 90%;
+      max-height: 90%;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>КадрБунт</h1>
+  <span>Простой фотосайт</span>
+</header>
+
+<div class="upload">
+  <input type="file" id="fileInput">
+  <input type="text" id="titleInput" placeholder="Название фото">
+  <button onclick="uploadPhoto()">Загрузить</button>
+</div>
+
+<div class="grid" id="gallery"></div>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+  <img id="viewerImg">
+</div>
+
+<script>
+  const gallery = document.getElementById("gallery");
+  const viewer = document.getElementById("viewer");
+  const viewerImg = document.getElementById("viewerImg");
+
+  const demoPhotos = [
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    "https://images.unsplash.com/photo-1519501025264-65ba15a82390",
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+  ];
+
+  function addPhoto(src, title="Фото") {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = src + "?w=800&q=100";
+
+    img.onclick = () => {
+      viewer.style.display = "flex";
+      viewerImg.src = src;
+    };
+
+    const text = document.createElement("p");
+    text.innerText = title;
+
+    card.appendChild(img);
+    card.appendChild(text);
+    gallery.appendChild(card);
+  }
+
+  demoPhotos.forEach(p => addPhoto(p));
+
+  function uploadPhoto() {
+    const file = document.getElementById("fileInput").files[0];
+    const title = document.getElementById("titleInput").value || "Новое фото";
+
+    if (!file) {
+      alert("Выбери фото");
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    addPhoto(url, title);
+  }
+
+  function closeViewer() {
+    viewer.style.display = "none";
+  }
+</script>
+
+</body>
+</html>
